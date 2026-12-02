@@ -1,0 +1,4 @@
+-keep class com.neitl.clock.alarm.BootReceiver { *; }
+-keep class com.neitl.clock.alarm.AlarmReceiver { *; }
+-keep class com.neitl.clock.alarm.AlarmRingingService { *; }
+-keep class com.neitl.clock.ui.AlarmRingActivity { *; }
