@@ -13,7 +13,7 @@ import android.view.View
 import android.view.WindowManager
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+import android.app.Activity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -22,7 +22,7 @@ import com.neitl.clock.alarm.AlarmScheduler
 import com.neitl.clock.data.Prefs
 import com.neitl.clock.util.ClockUtils
 
-class AlarmRingActivity : AppCompatActivity() {
+class AlarmRingActivity : Activity() {
 
     private lateinit var prefs: Prefs
     private var theme: ThemePalette = ThemeManager.palette(ThemeId.OLED)

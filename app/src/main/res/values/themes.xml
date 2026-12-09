@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Theme.NeitlClock" parent="Theme.AppCompat.NoActionBar">
+    <style name="Theme.NeitlClock" parent="android:Theme.DeviceDefault.NoActionBar">
         <item name="android:windowBackground">@color/bg_black</item>
         <item name="android:colorBackground">@color/bg_black</item>
         <item name="android:statusBarColor">@color/bg_black</item>
@@ -9,9 +9,8 @@
         <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
         <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="p">shortEdges</item>
         <item name="android:fontFamily">monospace</item>
-        <item name="fontFamily">monospace</item>
         <item name="android:textColor">@color/text_primary</item>
-        <item name="colorAccent">@color/text_primary</item>
-        <item name="colorControlActivated">@color/text_primary</item>
+        <item name="android:colorAccent">@color/text_primary</item>
+        <item name="android:colorControlActivated">@color/text_primary</item>
     </style>
 </resources>

@@ -15,8 +15,13 @@ import androidx.core.view.WindowInsetsControllerCompat
 enum class ThemeId(val id: String, val label: String) {
     OLED("oled", "AMOLED Чёрная"),
     GRAPHITE("graphite", "Графит (IPS)"),
+    MIDNIGHT("midnight", "Полночь (Океан)"),
+    NORD("nord", "Норд (Арктика)"),
     TERMINAL("terminal", "Терминал (Зелёная)"),
     AMBER("amber", "Янтарь (CRT)"),
+    CRIMSON("crimson", "Рубин (Ночная)"),
+    SYNTH("synth", "Неон (Фиолет)"),
+    SEPIA("sepia", "Сепия (Тёплая)"),
     PAPER("paper", "Светлая (E-Ink)");
 
     companion object {
@@ -123,6 +128,86 @@ object ThemeManager {
             warn = 0xFFB45309.toInt(),
             danger = 0xFFDC2626.toInt(),
             dropHighlight = 0xFFD8F0DF.toInt()
+        )
+        ThemeId.MIDNIGHT -> ThemePalette(
+            id = id,
+            isLight = false,
+            bg = 0xFF060B16.toInt(),
+            surface = 0xFF0C1426.toInt(),
+            chip = 0xFF111C33.toInt(),
+            pressed = 0xFF1B2B4B.toInt(),
+            border = 0xFF233659.toInt(),
+            textPrimary = 0xFFE8F1FC.toInt(),
+            textSecondary = 0xFF93B4D8.toInt(),
+            textMuted = 0xFF6482A6.toInt(),
+            accent = 0xFF38BDF8.toInt(),
+            warn = 0xFFFBBF24.toInt(),
+            danger = 0xFFF87171.toInt(),
+            dropHighlight = 0xFF112642.toInt()
+        )
+        ThemeId.NORD -> ThemePalette(
+            id = id,
+            isLight = false,
+            bg = 0xFF1B2028.toInt(),
+            surface = 0xFF232933.toInt(),
+            chip = 0xFF2A313D.toInt(),
+            pressed = 0xFF384252.toInt(),
+            border = 0xFF434E60.toInt(),
+            textPrimary = 0xFFECEFF4.toInt(),
+            textSecondary = 0xFFA5B1C2.toInt(),
+            textMuted = 0xFF7D8899.toInt(),
+            accent = 0xFF88C0D0.toInt(),
+            warn = 0xFFEBCB8B.toInt(),
+            danger = 0xFFBF616A.toInt(),
+            dropHighlight = 0xFF243844.toInt()
+        )
+        ThemeId.CRIMSON -> ThemePalette(
+            id = id,
+            isLight = false,
+            bg = 0xFF0B0405.toInt(),
+            surface = 0xFF16080A.toInt(),
+            chip = 0xFF200C0F.toInt(),
+            pressed = 0xFF361419.toInt(),
+            border = 0xFF471B22.toInt(),
+            textPrimary = 0xFFFDE8EA.toInt(),
+            textSecondary = 0xFFD9949C.toInt(),
+            textMuted = 0xFFA3646C.toInt(),
+            accent = 0xFFF87171.toInt(),
+            warn = 0xFFFB923C.toInt(),
+            danger = 0xFFEF4444.toInt(),
+            dropHighlight = 0xFF331116.toInt()
+        )
+        ThemeId.SYNTH -> ThemePalette(
+            id = id,
+            isLight = false,
+            bg = 0xFF0B0714.toInt(),
+            surface = 0xFF140D24.toInt(),
+            chip = 0xFF1C1333.toInt(),
+            pressed = 0xFF2D1E52.toInt(),
+            border = 0xFF3B2866.toInt(),
+            textPrimary = 0xFFF3E8FF.toInt(),
+            textSecondary = 0xFFC4A7E7.toInt(),
+            textMuted = 0xFF8E72B3.toInt(),
+            accent = 0xFFC084FC.toInt(),
+            warn = 0xFFFBBF24.toInt(),
+            danger = 0xFFFB7185.toInt(),
+            dropHighlight = 0xFF261745.toInt()
+        )
+        ThemeId.SEPIA -> ThemePalette(
+            id = id,
+            isLight = false,
+            bg = 0xFF130F0B.toInt(),
+            surface = 0xFF1D1711.toInt(),
+            chip = 0xFF261E16.toInt(),
+            pressed = 0xFF3A2D21.toInt(),
+            border = 0xFF4A3A2B.toInt(),
+            textPrimary = 0xFFF5EBD8.toInt(),
+            textSecondary = 0xFFC8B498.toInt(),
+            textMuted = 0xFF968268.toInt(),
+            accent = 0xFFEAB308.toInt(),
+            warn = 0xFFF59E0B.toInt(),
+            danger = 0xFFF87171.toInt(),
+            dropHighlight = 0xFF332615.toInt()
         )
     }
 

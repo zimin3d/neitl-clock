@@ -25,7 +25,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import android.app.Activity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
@@ -38,7 +38,7 @@ import com.neitl.clock.data.LapEntry
 import com.neitl.clock.data.Prefs
 import com.neitl.clock.util.ClockUtils
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : Activity() {
 
     private enum class Tab { ALARMS, TIMER, STOPWATCH }
 
