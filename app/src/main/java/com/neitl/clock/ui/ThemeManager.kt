@@ -2,15 +2,20 @@ package com.neitl.clock.ui
 
 import android.app.Activity
 import android.content.res.ColorStateList
+import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
 import android.os.Build
+import android.util.TypedValue
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewGroup
 import android.view.animation.DecelerateInterpolator
+import android.widget.TextView
 import androidx.core.view.WindowInsetsControllerCompat
+import com.neitl.clock.R
 
 enum class ThemeId(val id: String, val label: String) {
     OLED("oled", "AMOLED Чёрная"),
@@ -288,6 +293,26 @@ object ThemeManager {
                 }
             }
             false
+        }
+    }
+
+    fun applyTypography(root: View?, fontScale: Float, bold: Boolean) {
+        if (root == null) return
+        val scale = fontScale.coerceIn(0.85f, 1.6f)
+        if (root is TextView) {
+            val basePx = (root.getTag(R.id.tag_base_text_size) as? Float) ?: root.textSize.also {
+                root.setTag(R.id.tag_base_text_size, it)
+            }
+            root.setTextSize(TypedValue.COMPLEX_UNIT_PX, basePx * scale)
+            val style = if (bold) Typeface.BOLD else Typeface.NORMAL
+            if (root.typeface?.style != style) {
+                root.setTypeface(Typeface.MONOSPACE, style)
+            }
+        }
+        if (root is ViewGroup) {
+            for (i in 0 until root.childCount) {
+                applyTypography(root.getChildAt(i), scale, bold)
+            }
         }
     }
 }

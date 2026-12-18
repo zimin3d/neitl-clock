@@ -58,6 +58,7 @@ class AlarmRingActivity : Activity() {
 
         extractExtras(intent)
         buildUi()
+        ThemeManager.applyTypography(rootLayout, prefs.getFontScale(), prefs.isBoldText())
         setContentView(rootLayout)
 
         ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { _, insets ->

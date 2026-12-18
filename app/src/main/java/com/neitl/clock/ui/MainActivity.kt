@@ -135,6 +135,7 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         prefs = Prefs(this)
         prefs.adoptSyncedThemeIfNotOverridden(intent?.getStringExtra(EXTRA_THEME))
+        prefs.adoptSyncedTypography(intent)
         theme = ThemeManager.palette(prefs.getThemeId())
         ThemeManager.applySystemBars(this, theme)
 
@@ -147,6 +148,7 @@ class MainActivity : Activity() {
         }
 
         buildUi()
+        ThemeManager.applyTypography(rootLayout, prefs.getFontScale(), prefs.isBoldText())
         setContentView(rootLayout)
 
         ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { _, insets ->
@@ -167,9 +169,16 @@ class MainActivity : Activity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        if (prefs.adoptSyncedThemeIfNotOverridden(intent.getStringExtra(EXTRA_THEME))) {
+        val themeChanged = prefs.adoptSyncedThemeIfNotOverridden(intent.getStringExtra(EXTRA_THEME))
+        val typoChanged = prefs.adoptSyncedTypography(intent)
+        if (themeChanged) {
             recreate()
             return
+        }
+        if (typoChanged) {
+            ThemeManager.applyTypography(rootLayout, prefs.getFontScale(), prefs.isBoldText())
+            alarmsAdapter.notifyDataSetChanged()
+            lapsAdapter.notifyDataSetChanged()
         }
         if (intent.action == "android.intent.action.SHOW_ALARMS") {
             selectTab(Tab.ALARMS)
@@ -1454,6 +1463,7 @@ class MainActivity : Activity() {
                 it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
                 onDelete(item)
             }
+            ThemeManager.applyTypography(holder.itemView, prefs.getFontScale(), prefs.isBoldText())
         }
 
         inner class VH(
@@ -1524,6 +1534,7 @@ class MainActivity : Activity() {
             holder.indexView.text = String.format("#%02d", entry.index)
             holder.deltaView.text = "+${ClockUtils.formatStopwatchMillis(entry.lapMillis)}"
             holder.totalView.text = ClockUtils.formatStopwatchMillis(entry.totalMillis)
+            ThemeManager.applyTypography(holder.itemView, prefs.getFontScale(), prefs.isBoldText())
         }
 
         inner class VH(

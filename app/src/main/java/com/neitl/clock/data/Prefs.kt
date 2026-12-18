@@ -1,6 +1,7 @@
 package com.neitl.clock.data
 
 import android.content.Context
+import android.content.Intent
 import android.content.SharedPreferences
 import com.neitl.clock.ui.ThemeId
 import com.neitl.clock.util.ClockUtils
@@ -35,6 +36,32 @@ class Prefs(context: Context) {
         return true
     }
 
+    fun getFontScale(): Float = sp.getFloat(KEY_FONT_SCALE, 1.0f).coerceIn(0.85f, 1.6f)
+
+    fun isBoldText(): Boolean = sp.getBoolean(KEY_BOLD_TEXT, false)
+
+    fun adoptSyncedTypography(intent: Intent?): Boolean {
+        if (intent == null) return false
+        var changed = false
+        val editor = sp.edit()
+        if (intent.hasExtra(EXTRA_FONT_SCALE)) {
+            val scale = intent.getFloatExtra(EXTRA_FONT_SCALE, 1.0f).coerceIn(0.85f, 1.6f)
+            if (scale != getFontScale()) {
+                editor.putFloat(KEY_FONT_SCALE, scale)
+                changed = true
+            }
+        }
+        if (intent.hasExtra(EXTRA_BOLD_TEXT)) {
+            val bold = intent.getBooleanExtra(EXTRA_BOLD_TEXT, false)
+            if (bold != isBoldText()) {
+                editor.putBoolean(KEY_BOLD_TEXT, bold)
+                changed = true
+            }
+        }
+        if (changed) editor.apply()
+        return changed
+    }
+
     fun loadAlarms(): List<AlarmItem> = ClockUtils.alarmsFromJson(sp.getString(KEY_ALARMS_JSON, null))
 
     fun saveAlarms(alarms: List<AlarmItem>) {
@@ -67,6 +94,10 @@ class Prefs(context: Context) {
         private const val PREFS_NAME = "neitl_clock_prefs"
         private const val KEY_THEME_ID = "theme_id"
         private const val KEY_THEME_EXPLICIT = "theme_explicit"
+        private const val KEY_FONT_SCALE = "font_scale"
+        private const val KEY_BOLD_TEXT = "bold_text"
+        const val EXTRA_FONT_SCALE = "com.neitl.EXTRA_FONT_SCALE"
+        const val EXTRA_BOLD_TEXT = "com.neitl.EXTRA_BOLD_TEXT"
         private const val KEY_ALARMS_JSON = "alarms_json"
         private const val KEY_NEXT_ALARM_ID = "next_alarm_id"
 
